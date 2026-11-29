@@ -12,7 +12,7 @@ import {
   Sparkles,
   Terminal,
 } from "lucide-react";
-import { FocusArea, PROFILE } from "../data/portfolioData";
+import { FocusArea, HERO_METRICS, PROFILE } from "../data/portfolioData";
 
 interface HeroProps {
   focus: FocusArea;
@@ -329,6 +329,26 @@ export function Hero({ focus, onChangeFocus, onCopy, onOpenResume }: HeroProps) 
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Headline Evidence Metrics */}
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          {HERO_METRICS.map((m) => (
+            <div
+              key={m.label}
+              className="rounded-2xl border border-slate-200/90 bg-white/90 p-3.5 shadow-xs transition hover:border-cyan-500/40 sm:p-4 dark:border-zinc-800 dark:bg-zinc-900/70"
+            >
+              <div className="font-display text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
+                {m.value}
+              </div>
+              <div className="mt-1 text-xs font-semibold text-slate-700 dark:text-zinc-200">
+                {m.label}
+              </div>
+              <div className="mt-0.5 font-mono text-[11px] text-slate-500 dark:text-zinc-400">
+                {m.detail}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

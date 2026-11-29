@@ -70,6 +70,13 @@ export const PROFILE: Profile = {
   linkedinUrl: "https://www.linkedin.com/in/pranav-gonuguntla-239129311/",
 };
 
+export const HERO_METRICS = [
+  { label: "SRM BTech GPA", value: "9.47 / 10", detail: "Computer Science & Eng." },
+  { label: "AI4Mars Mean IoU", value: "0.816", detail: "0.924 Sand IoU · 97.2% Acc" },
+  { label: "SandboxAgent Pass", value: "100%", detail: "Up from 71.9% on 32 tasks" },
+  { label: "Automated Tests", value: "53+", detail: "Pytest & GitHub Actions CI" },
+];
+
 export const EDUCATION: EducationItem[] = [
   {
     institution: "SRM Institute of Science and Technology",

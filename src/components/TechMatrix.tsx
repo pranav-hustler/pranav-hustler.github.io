@@ -27,7 +27,7 @@ export function TechMatrix({ onJumpToProject }: TechMatrixProps) {
   return (
     <section
       id="skills"
-      className="border-t border-slate-200/80 py-14 sm:py-18 dark:border-zinc-800/80"
+      className="scroll-mt-16 border-t border-slate-200/80 py-14 sm:py-18 dark:border-zinc-800/80"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
