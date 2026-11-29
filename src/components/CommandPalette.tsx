@@ -126,6 +126,20 @@ export function CommandPalette({
         onClose();
       },
     },
+    ...(PROFILE.linkedinUrl
+      ? [
+          {
+            id: "act-linkedin",
+            label: "Open LinkedIn Profile",
+            hint: "linkedin.com/in/pranav-gonuguntla-239129311",
+            group: "External",
+            run: () => {
+              window.open(PROFILE.linkedinUrl!, "_blank", "noreferrer");
+              onClose();
+            },
+          },
+        ]
+      : []),
     {
       id: "act-theme",
       label: dark ? "Switch to Light Mode" : "Switch to Dark Mode",

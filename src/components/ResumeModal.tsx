@@ -49,8 +49,29 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
               {PROFILE.name}
             </h2>
             <p className="mt-1.5 font-mono text-xs text-slate-600">
-              {PROFILE.email} &nbsp;·&nbsp; {PROFILE.phone} &nbsp;·&nbsp; github.com/
-              {PROFILE.githubHandle}
+              {PROFILE.email} &nbsp;·&nbsp; {PROFILE.phone} &nbsp;·&nbsp;{" "}
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="underline hover:text-cyan-700"
+              >
+                GitHub
+              </a>
+              {PROFILE.linkedinUrl && (
+                <>
+                  {" "}
+                  &nbsp;·&nbsp;{" "}
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="underline hover:text-cyan-700"
+                  >
+                    LinkedIn
+                  </a>
+                </>
+              )}
             </p>
           </header>
 

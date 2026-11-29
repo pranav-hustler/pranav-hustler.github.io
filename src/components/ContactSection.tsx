@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Check, Copy, ExternalLink, Github, Mail, Phone, Send } from "lucide-react";
+import { Check, Copy, ExternalLink, Github, Linkedin, Mail, Phone, Send } from "lucide-react";
 import { PROFILE } from "../data/portfolioData";
 
 interface ContactSectionProps {
@@ -125,6 +125,26 @@ export function ContactSection({ onCopy }: ContactSectionProps) {
                 </div>
                 <ExternalLink className="h-4 w-4 text-slate-400" />
               </a>
+
+              {PROFILE.linkedinUrl && (
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3.5 transition hover:border-cyan-500/40 dark:border-zinc-800 dark:bg-zinc-900"
+                >
+                  <div className="flex items-center gap-3">
+                    <Linkedin className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+                    <div>
+                      <div className="text-[11px] text-slate-500 dark:text-zinc-400">LinkedIn</div>
+                      <div className="font-mono text-xs font-medium text-slate-900 dark:text-zinc-100">
+                        in/pranav-gonuguntla-239129311
+                      </div>
+                    </div>
+                  </div>
+                  <ExternalLink className="h-4 w-4 text-slate-400" />
+                </a>
+              )}
             </div>
           </div>
 

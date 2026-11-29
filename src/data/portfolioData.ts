@@ -59,7 +59,7 @@ export const PROFILE: Profile = {
   phone: "8790595197",
   githubUrl: "https://github.com/pranav-hustler",
   githubHandle: "pranav-hustler",
-  linkedinUrl: null,
+  linkedinUrl: "https://www.linkedin.com/in/pranav-gonuguntla-239129311/",
 };
 
 export const HERO_METRICS = [

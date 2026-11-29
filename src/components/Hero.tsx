@@ -6,6 +6,7 @@ import {
   ExternalLink,
   FileText,
   Github,
+  Linkedin,
   Mail,
   Phone,
   Sparkles,
@@ -121,6 +122,19 @@ export function Hero({ focus, onChangeFocus, onCopy, onOpenResume }: HeroProps) 
                 <span>GitHub</span>
                 <ExternalLink className="h-3.5 w-3.5 opacity-60" />
               </a>
+
+              {PROFILE.linkedinUrl && (
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-300 hover:bg-slate-50 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700 dark:hover:bg-zinc-800"
+                >
+                  <Linkedin className="h-4 w-4 text-sky-600 dark:text-sky-400" />
+                  <span>LinkedIn</span>
+                  <ExternalLink className="h-3.5 w-3.5 opacity-60" />
+                </a>
+              )}
 
               <button
                 type="button"
