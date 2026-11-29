@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Copy,
   ExternalLink,
@@ -37,20 +37,16 @@ export function CommandPalette({
   onCopy,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState("");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!open) setQuery("");
+    if (open) {
+      setQuery("");
+      setActiveIndex(0);
+      setTimeout(() => inputRef.current?.focus(), 50);
+    }
   }, [open]);
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && open) onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
-
-  if (!open) return null;
 
   const jumpTo = (hash: string) => {
     onClose();
@@ -81,14 +77,14 @@ export function CommandPalette({
     },
     {
       id: "sec-contact",
-      label: "Go to Contact Composer",
+      label: "Go to Contact Section",
       hint: PROFILE.email,
       group: "Sections",
       run: () => jumpTo("#contact"),
     },
     {
       id: "act-resume",
-      label: "Open Formatted Resume",
+      label: "Open Formatted Résumé Preview",
       hint: "Print / Save as PDF",
       group: "Actions",
       run: () => {
@@ -143,7 +139,7 @@ export function CommandPalette({
     {
       id: "act-theme",
       label: dark ? "Switch to Light Mode" : "Switch to Dark Mode",
-      hint: "Toggle palette",
+      hint: "Toggle color theme",
       group: "Preferences",
       run: () => {
         onToggleTheme();
@@ -159,78 +155,120 @@ export function CommandPalette({
       a.group.toLowerCase().includes(query.toLowerCase()),
   );
 
+  useEffect(() => {
+    if (!open) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        setActiveIndex((prev) => (filtered.length > 0 ? (prev + 1) % filtered.length : 0));
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        setActiveIndex((prev) => (filtered.length > 0 ? (prev - 1 + filtered.length) % filtered.length : 0));
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (filtered[activeIndex]) {
+          filtered[activeIndex].run();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose, filtered, activeIndex]);
+
+  if (!open) return null;
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-4 pt-20 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 px-3 pt-16 sm:px-4 sm:pt-20 backdrop-blur-xs"
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Quick jump command palette"
         className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-slate-200 px-4 py-3 dark:border-zinc-800">
-          <Search className="h-4 w-4 text-slate-400" />
+          <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
           <input
-            autoFocus
+            ref={inputRef}
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to project, copy email, open resume..."
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
+            placeholder="Type a command or jump to project..."
             className="w-full bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-zinc-100"
           />
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close palette"
+            aria-label="Close command palette"
             className="rounded p-1 text-slate-400 hover:text-slate-700 dark:hover:text-zinc-200"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
-        <div className="max-h-80 overflow-y-auto p-2">
+        <div className="max-h-80 overflow-y-auto p-2" role="listbox">
           {filtered.length === 0 ? (
             <div className="py-8 text-center text-xs text-slate-500 dark:text-zinc-400">
               No matching commands found.
             </div>
           ) : (
-            filtered.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={item.run}
-                className="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition hover:bg-slate-100 dark:hover:bg-zinc-800/80"
-              >
-                <div className="flex items-center gap-2.5">
-                  {item.group === "Projects" ? (
-                    <Layers className="h-4 w-4 text-cyan-500" />
-                  ) : item.id === "act-resume" ? (
-                    <FileText className="h-4 w-4 text-cyan-500" />
-                  ) : item.id === "act-theme" ? (
-                    dark ? (
-                      <Sun className="h-4 w-4 text-amber-400" />
+            filtered.map((item, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="option"
+                  aria-selected={isSelected}
+                  onMouseEnter={() => setActiveIndex(idx)}
+                  onClick={item.run}
+                  className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left transition ${
+                    isSelected
+                      ? "bg-slate-100 dark:bg-zinc-800"
+                      : "hover:bg-slate-50 dark:hover:bg-zinc-800/50"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    {item.group === "Projects" ? (
+                      <Layers className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+                    ) : item.id === "act-resume" ? (
+                      <FileText className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+                    ) : item.id === "act-theme" ? (
+                      dark ? (
+                        <Sun className="h-4 w-4 text-amber-400" aria-hidden="true" />
+                      ) : (
+                        <Moon className="h-4 w-4 text-cyan-500" aria-hidden="true" />
+                      )
+                    ) : item.group === "External" ? (
+                      <ExternalLink className="h-4 w-4 text-emerald-500" aria-hidden="true" />
                     ) : (
-                      <Moon className="h-4 w-4 text-cyan-500" />
-                    )
-                  ) : item.group === "External" ? (
-                    <ExternalLink className="h-4 w-4 text-emerald-500" />
-                  ) : (
-                    <Copy className="h-4 w-4 text-slate-400" />
-                  )}
-                  <div>
-                    <div className="text-xs font-semibold text-slate-900 dark:text-zinc-100">
-                      {item.label}
-                    </div>
-                    <div className="font-mono text-[10px] text-slate-500 dark:text-zinc-400">
-                      {item.hint}
+                      <Copy className="h-4 w-4 text-slate-400" aria-hidden="true" />
+                    )}
+                    <div>
+                      <div className="text-xs font-semibold text-slate-900 dark:text-zinc-100">
+                        {item.label}
+                      </div>
+                      <div className="font-mono text-[10px] text-slate-500 dark:text-zinc-400">
+                        {item.hint}
+                      </div>
                     </div>
                   </div>
-                </div>
-                <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] text-slate-500 dark:bg-zinc-800 dark:text-zinc-400">
-                  {item.group}
-                </span>
-              </button>
-            ))
+                  <span className="rounded bg-slate-100 px-2 py-0.5 font-mono text-[10px] text-slate-500 dark:bg-zinc-800 dark:text-zinc-400">
+                    {item.group}
+                  </span>
+                </button>
+              );
+            })
           )}
         </div>
       </div>

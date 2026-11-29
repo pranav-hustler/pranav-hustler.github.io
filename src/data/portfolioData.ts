@@ -3,15 +3,14 @@ export type FocusArea = "all" | "agents" | "vision" | "fullstack";
 export interface Profile {
   name: string;
   roleTitle: string;
-  tagline: string;
+  heroSummary: string;
   objective: string;
-  location: string;
   availability: string;
   email: string;
   phone: string;
   githubUrl: string;
   githubHandle: string;
-  linkedinUrl: string | null;
+  linkedinUrl: string;
 }
 
 export interface EducationItem {
@@ -24,8 +23,14 @@ export interface EducationItem {
   highlights: string[];
 }
 
+export interface ProjectMetric {
+  label: string;
+  value: string;
+  context: string;
+}
+
 export interface ProjectItem {
-  id: "mars-rover" | "insightai" | "sandbox-agent";
+  id: "sandbox-agent" | "insightai" | "mars-rover";
   title: string;
   subtitle: string;
   category: Exclude<FocusArea, "all">[];
@@ -33,10 +38,14 @@ export interface ProjectItem {
   accentColor: "amber" | "cyan" | "emerald";
   summary: string;
   bullets: string[];
-  metrics: { label: string; value: string; note?: string }[];
+  metrics: ProjectMetric[];
+  benchmarkNote: string;
+  benchmarkUrl: string;
+  benchmarkLabel: string;
   stack: string[];
   githubUrl: string;
   liveUrl?: string;
+  liveLabel?: string;
 }
 
 export interface TechItem {
@@ -48,26 +57,18 @@ export interface TechItem {
 
 export const PROFILE: Profile = {
   name: "Pranav Gonuguntla",
-  roleTitle: "Computer Science & Engineering Student · AI & Full-Stack Builder",
-  tagline:
-    "Engineering production AI agents, verifiable RAG systems, and computer vision pipelines backed by rigorous evaluation and sandboxed execution.",
+  roleTitle: "B.Tech CS @ SRM IST (9.47 GPA) · AI/ML & Full-Stack Engineer",
+  heroSummary:
+    "Targeting Software Engineering, AI/ML, and Full-Stack internships or entry-level roles. Shipped an autonomous Docker-sandboxed coding agent (100% on a 32-task eval), a verified pgvector RAG assistant on Railway, and a 0.816 mIoU Mars terrain vision pipeline.",
   objective:
-    "Computer Science and Engineering student at SRM Institute of Science and Technology with a solid foundation in full stack web development, machine learning, artificial intelligence, databases, and algorithm design. Seeking an internship or entry-level role to build practical, data-driven solutions, learn from experienced teams, and grow into a well-rounded software engineer.",
-  location: "India · Open to Remote & Relocation",
-  availability: "Seeking SWE / AI / ML Internships & Entry-Level Roles",
+    "Computer Science and Engineering student at SRM Institute of Science and Technology with a solid foundation in full stack web development, machine learning, artificial intelligence, databases, and algorithm design. Seeking an internship or entry-level role where I can apply my technical skills to build practical, data-driven solutions, learn from experienced teams, and grow into a well-rounded software engineer.",
+  availability: "Open to SWE, AI/ML & Full-Stack Internships / Entry-Level Roles",
   email: "pranavgonuguntla63@gmail.com",
   phone: "8790595197",
   githubUrl: "https://github.com/pranav-hustler",
   githubHandle: "pranav-hustler",
   linkedinUrl: "https://www.linkedin.com/in/pranav-gonuguntla-239129311/",
 };
-
-export const HERO_METRICS = [
-  { label: "SRM BTech GPA", value: "9.47 / 10", detail: "Computer Science & Eng." },
-  { label: "AI4Mars Mean IoU", value: "0.816", detail: "0.924 Sand IoU · 97.2% Acc" },
-  { label: "SandboxAgent Pass", value: "100%", detail: "Up from 71.9% on 32 tasks" },
-  { label: "Automated Tests", value: "53+", detail: "Pytest & GitHub Actions CI" },
-];
 
 export const EDUCATION: EducationItem[] = [
   {
@@ -78,8 +79,8 @@ export const EDUCATION: EducationItem[] = [
     period: "Aug 2024 – Present",
     current: true,
     highlights: [
-      "Core focus across algorithms, databases, machine learning, artificial intelligence, and full-stack engineering.",
-      "Built and shipped three end-to-end production systems spanning LangGraph agents, pgvector RAG, and PyTorch vision.",
+      "Coursework across algorithms, databases, machine learning, artificial intelligence, and full-stack development.",
+      "Built and tested three end-to-end projects spanning LangGraph agents, pgvector RAG, and PyTorch segmentation.",
     ],
   },
   {
@@ -89,7 +90,7 @@ export const EDUCATION: EducationItem[] = [
     scoreValue: "85.2%",
     period: "June 2022 – May 2024",
     highlights: [
-      "Senior secondary education with emphasis on Mathematics, Physics, and Computer Science fundamentals.",
+      "Senior secondary focus on Mathematics, Physics, and Computer Science.",
     ],
   },
   {
@@ -99,7 +100,7 @@ export const EDUCATION: EducationItem[] = [
     scoreValue: "96.8%",
     period: "June 2021 – May 2022",
     highlights: [
-      "Graduated with 96.8% distinction across foundational sciences and analytical coursework.",
+      "Graduated with 96.8% distinction across science and analytical subjects.",
     ],
   },
 ];
@@ -110,123 +111,131 @@ export const PROJECTS: ProjectItem[] = [
     title: "SandboxAgent",
     subtitle: "Autonomous Self-Correcting Coding Agent",
     category: ["agents", "fullstack"],
-    badge: "Autonomous Agent · 100% Pass Rate",
+    badge: "AI Agent · 32-Task Eval",
     accentColor: "emerald",
     summary:
-      "A 5-node LangGraph coding agent that writes, executes, and self-corrects Python code inside an ephemeral locked-down Docker sandbox with loop detection and strict token/cost budgets.",
+      "5-node LangGraph coding agent that generates, runs, and self-corrects Python code inside an ephemeral locked-down Docker sandbox with loop detection and token/cost budgets.",
     bullets: [
-      "Built a LangGraph 5-node coding agent (planner → coder → executor → critic → finalizer) running generated code in a locked-down Docker sandbox (no network, memory/CPU/PID limits, read-only filesystem, dropped capabilities).",
-      "Raised benchmark pass rate from 71.9% (single-shot) to 100% on a 32-task suite using normalized error-signature loop detection and targeted critic feedback.",
-      "Shipped a FastAPI SSE streaming API and React + TypeScript live-timeline UI with 35 tests and GitHub Actions CI.",
+      "Runs generated code inside ephemeral containers via docker-py with network disabled, 256MB memory/0.5 CPU/64 PID caps, read-only rootfs, and dropped Linux capabilities.",
+      "Normalizes execution tracebacks to detect repeated failure loops and forces an alternative fix strategy before exceeding token or USD cost budgets.",
+      "Streams live execution steps over a FastAPI SSE API to a React + TypeScript timeline UI, backed by 35 pytest tests and GitHub Actions CI.",
     ],
     metrics: [
-      { label: "32-Task Pass Rate", value: "100%", note: "vs. 71.9% single-shot" },
-      { label: "Workflow", value: "5 Nodes", note: "LangGraph state machine" },
-      { label: "Test Suite", value: "35 Tests", note: "pytest + GitHub Actions CI" },
+      {
+        label: "32-Task pass@final",
+        value: "100%",
+        context: "Up from 71.9% single-shot (pass@1) with critic loop (max_retries=4)",
+      },
+      {
+        label: "Automated Tests",
+        value: "35 Tests",
+        context: "pytest unit + live Docker security suite in GitHub Actions CI",
+      },
     ],
-    stack: [
-      "Python",
-      "FastAPI",
-      "LangGraph",
-      "Docker",
-      "React",
-      "TypeScript",
-      "pytest",
-      "GitHub Actions",
-    ],
+    benchmarkNote:
+      "Evaluated via evals/run_eval.py (FakeLLM + inprocess_fallback) on 22 HumanEval + 10 edge-case tasks; live Railway demo runs with LLM_PROVIDER=fake & SANDBOX_MODE=auto.",
+    benchmarkUrl:
+      "https://github.com/pranav-hustler/sandbox-agent/blob/main/evals/results/eval_results.md",
+    benchmarkLabel: "Inspect 32-task eval results",
+    stack: ["Python", "FastAPI", "LangGraph", "Docker", "React", "TypeScript", "pytest"],
     githubUrl: "https://github.com/pranav-hustler/sandbox-agent",
     liveUrl: "https://frontend-production-86e2d78b.up.railway.app",
+    liveLabel: "SandboxAgent live demo",
   },
   {
     id: "insightai",
     title: "INSIGHTAI",
     subtitle: "Intelligent Research & Document Assistant",
     category: ["agents", "fullstack"],
-    badge: "Hybrid RAG · Railway Live",
+    badge: "Hybrid RAG · Deployed on Railway",
     accentColor: "cyan",
     summary:
-      "Multi-PDF research platform combining pgvector hybrid semantic + keyword search with a 5-node LangGraph verification workflow that enforces page-level citations and prompt-injection defense.",
+      "Multi-PDF research assistant combining PostgreSQL + pgvector hybrid search with a 5-node LangGraph verification pipeline for page-level citations and prompt-injection defense.",
     bullets: [
-      "Built a multi-PDF research assistant with hybrid semantic + keyword search (PostgreSQL + pgvector) and answers backed by verifiable page-level citations.",
-      "Implemented a 5-node LangGraph workflow with automated citation verification, prompt-injection defense, and an interactive RAG evaluation dashboard (Precision@K, Recall@K, MRR).",
-      "Containerized full-stack architecture and deployed on Railway with 18 automated tests and CI.",
+      "Extracts page-preserving text from multi-PDF uploads with SHA-256 deduplication and 384-dim Sentence Transformer embeddings (all-MiniLM-L6-v2) in pgvector.",
+      "Executes a 5-node LangGraph workflow (research_planner → retrieval_agent → analysis_agent → verification_agent → response_agent) with automated citation validation and insufficient-evidence gating.",
+      "Includes an interactive RAG evaluation runner measuring Precision@K, Recall@K, MRR, Citation Accuracy, and Latency across hybrid vs. semantic strategies.",
     ],
     metrics: [
-      { label: "Vector Search", value: "pgvector", note: "Hybrid semantic + keyword" },
-      { label: "RAG Metrics", value: "P@K · R@K · MRR", note: "Live eval dashboard" },
-      { label: "Verification", value: "18 Tests", note: "Containerized on Railway" },
+      {
+        label: "RAG Eval Suite",
+        value: "P@K · R@K · MRR",
+        context: "Compares hybrid vs. semantic retrieval on curated benchmarks",
+      },
+      {
+        label: "Verification",
+        value: "18 Tests",
+        context: "Backend pytest suite + frontend vitest build in GitHub Actions CI",
+      },
     ],
-    stack: [
-      "Python",
-      "FastAPI",
-      "React",
-      "TypeScript",
-      "PostgreSQL",
-      "pgvector",
-      "LangGraph",
-      "Docker",
-    ],
+    benchmarkNote:
+      "Evaluation metrics are computed dynamically per run inside the app's Evaluation Dashboard (backend/app/services/evaluation.py) and tested in test_research_and_eval.py.",
+    benchmarkUrl:
+      "https://github.com/pranav-hustler/insightai/blob/main/docs/ARCHITECTURE.md",
+    benchmarkLabel: "Inspect architecture & eval design",
+    stack: ["Python", "FastAPI", "React", "TypeScript", "PostgreSQL", "pgvector", "LangGraph", "Docker"],
     githubUrl: "https://github.com/pranav-hustler/insightai",
     liveUrl: "https://frontend-production-f157fdfc.up.railway.app",
+    liveLabel: "InsightAI live demo",
   },
   {
     id: "mars-rover",
     title: "Mars Rover Terrain Segmentation",
     subtitle: "AI4Mars Hazard Detection Pipeline",
     category: ["vision"],
-    badge: "Computer Vision · 0.816 mIoU",
+    badge: "Computer Vision · NASA AI4Mars",
     accentColor: "amber",
     summary:
-      "DeepLabV3+ (ResNet-50) semantic segmentation pipeline on NASA JPL's AI4Mars Curiosity imagery engineered to detect hazardous soft sand under sparse crowdsourced labels and severe class imbalance.",
+      "DeepLabV3+ (ResNet-50) semantic segmentation pipeline on NASA JPL Curiosity NavCam imagery built to detect hazardous soft sand despite sparse crowdsourced labels and class imbalance.",
     bullets: [
-      "Built a DeepLabV3+ (ResNet-50) segmentation pipeline on NASA JPL's AI4Mars imagery to detect hazardous soft sand, reaching 0.816 mean IoU, 0.924 sand IoU, and 97.2% pixel accuracy (vs. 0.128 mIoU for an all-soil baseline).",
-      "Handled sparse crowdsourced labels with ignore-masking, nearest-neighbor mask resizing, and inverse class-frequency weighted loss for rare hazards.",
-      "Shipped an interactive Gradio overlay app for visual sand-hazard inspection with pytest validation.",
+      "Handles unannotated rover-deck and far-horizon pixels (index 255) via ignore-masking, nearest-neighbor mask resizing, and inverse class-share weighted loss.",
+      "Trained on a 1,600-image subset (400 validation, 384×384, 5 epochs, seed 42) across Soil, Bedrock, Sand, and rare Big Rock classes.",
+      "Includes an interactive Gradio overlay app and pytest suite for inference and metric verification.",
     ],
     metrics: [
-      { label: "Mean IoU", value: "0.816", note: "vs. 0.128 baseline" },
-      { label: "Sand IoU", value: "0.924", note: "Hazard-critical class" },
-      { label: "Pixel Accuracy", value: "97.2%", note: "NASA JPL test_min3" },
+      {
+        label: "Mean IoU (test_min3)",
+        value: "0.816",
+        context: "322 unanimous 3+ expert images vs. 0.128 all-soil baseline",
+      },
+      {
+        label: "Sand IoU / Pixel Acc",
+        value: "0.924 / 97.2%",
+        context: "0.924 Sand IoU vs. 0.000 baseline (0.650 mIoU on test_min1)",
+      },
     ],
-    stack: [
-      "Python",
-      "PyTorch",
-      "segmentation-models-pytorch",
-      "OpenCV",
-      "Gradio",
-      "pytest",
-    ],
+    benchmarkNote:
+      "Evaluated on untouched NASA JPL expert-consensus splits (test_min3: 322 images; test_min1: 322 images) against an all-soil baseline (51.4% acc, 0.128 mIoU).",
+    benchmarkUrl:
+      "https://github.com/pranav-hustler/mars-rover-terrain-segmentation/blob/main/results/metrics.md",
+    benchmarkLabel: "Inspect AI4Mars metrics table",
+    stack: ["Python", "PyTorch", "segmentation-models-pytorch", "OpenCV", "Gradio", "pytest"],
     githubUrl: "https://github.com/pranav-hustler/mars-rover-terrain-segmentation",
   },
 ];
 
 export const TECHNOLOGIES: TechItem[] = [
-  // Languages
-  { name: "Python", category: "Languages", projects: ["mars-rover", "insightai", "sandbox-agent"], note: "Primary language for ML, LangGraph agents, and FastAPI backends" },
-  { name: "TypeScript", category: "Languages", projects: ["insightai", "sandbox-agent"], note: "Type-safe React SPAs and SSE streaming clients" },
-  { name: "JavaScript", category: "Languages", projects: ["insightai", "sandbox-agent"], note: "Web UI logic and browser tooling" },
-  { name: "C++", category: "Languages", projects: [], note: "Algorithms, data structures, and competitive problem solving" },
-  { name: "C", category: "Languages", projects: [], note: "Systems fundamentals and memory management" },
+  { name: "Python", category: "Languages", projects: ["sandbox-agent", "insightai", "mars-rover"], note: "ML pipelines, LangGraph agents, and FastAPI services" },
+  { name: "TypeScript", category: "Languages", projects: ["sandbox-agent", "insightai"], note: "Type-safe React interfaces and SSE streaming clients" },
+  { name: "JavaScript", category: "Languages", projects: ["sandbox-agent", "insightai"], note: "Frontend interactivity and browser tooling" },
+  { name: "C++", category: "Languages", projects: [], note: "Algorithms, data structures, and problem solving" },
+  { name: "C", category: "Languages", projects: [], note: "Systems programming and memory fundamentals" },
   { name: "Java", category: "Languages", projects: [], note: "Object-oriented design and core CS coursework" },
-  { name: "SQL", category: "Languages", projects: ["insightai", "sandbox-agent"], note: "Relational schemas, pgvector queries, and analytics" },
-  { name: "HTML", category: "Languages", projects: ["insightai", "sandbox-agent"], note: "Semantic web structure and accessibility" },
-  { name: "CSS", category: "Languages", projects: ["insightai", "sandbox-agent"], note: "Responsive layouts and modern design systems" },
+  { name: "SQL", category: "Languages", projects: ["insightai", "sandbox-agent"], note: "Relational queries, indexing, and pgvector retrieval" },
+  { name: "HTML", category: "Languages", projects: ["sandbox-agent", "insightai"], note: "Semantic markup and accessibility" },
+  { name: "CSS", category: "Languages", projects: ["sandbox-agent", "insightai"], note: "Responsive layouts and design systems" },
 
-  // AI & Vision
-  { name: "LangGraph", category: "AI & Vision", projects: ["insightai", "sandbox-agent"], note: "Stateful multi-node agent graphs with verification & retry loops" },
-  { name: "Machine Learning", category: "AI & Vision", projects: ["mars-rover", "insightai"], note: "Deep segmentation, embeddings, and evaluation pipelines" },
+  { name: "LangGraph", category: "AI & Vision", projects: ["sandbox-agent", "insightai"], note: "Stateful 5-node agent workflows with verification & retry loops" },
+  { name: "Machine Learning", category: "AI & Vision", projects: ["mars-rover", "insightai"], note: "Semantic segmentation, dense embeddings, and RAG evaluation" },
   { name: "Digital Image Processing", category: "AI & Vision", projects: ["mars-rover"], note: "Ignore-masking, nearest-neighbor resizing, OpenCV overlays" },
-  { name: "PyTorch", category: "AI & Vision", projects: ["mars-rover"], note: "DeepLabV3+ training, class-weighted loss, evaluation" },
 
-  // Backend & Data
-  { name: "FastAPI", category: "Backend & Data", projects: ["insightai", "sandbox-agent"], note: "Async REST & SSE streaming APIs with Pydantic validation" },
-  { name: "PostgreSQL", category: "Backend & Data", projects: ["insightai"], note: "Multi-tenant persistence and pgvector hybrid indexing" },
-  { name: "Microsoft SQL Server", category: "Backend & Data", projects: [], note: "Enterprise relational modeling and T-SQL querying" },
-  { name: "Node.js", category: "Backend & Data", projects: ["insightai", "sandbox-agent"], note: "Frontend build tooling and runtime services" },
+  { name: "FastAPI", category: "Backend & Data", projects: ["sandbox-agent", "insightai"], note: "Async REST & SSE APIs with Pydantic validation" },
+  { name: "PostgreSQL", category: "Backend & Data", projects: ["insightai"], note: "Multi-user persistence and pgvector hybrid search" },
+  { name: "Microsoft SQL Server", category: "Backend & Data", projects: [], note: "Relational modeling and T-SQL querying" },
+  { name: "Node.js", category: "Backend & Data", projects: ["sandbox-agent", "insightai"], note: "Frontend build tooling and runtime environments" },
 
-  // Frontend & Infra
-  { name: "React", category: "Frontend & Infra", projects: ["insightai", "sandbox-agent"], note: "Interactive dashboards, live agent timelines, RAG eval UIs" },
-  { name: "Docker", category: "Frontend & Infra", projects: ["insightai", "sandbox-agent"], note: "Hardened ephemeral code sandboxes & multi-service containers" },
-  { name: "Podman", category: "Frontend & Infra", projects: ["sandbox-agent"], note: "Rootless container workflows and isolation testing" },
-  { name: "Git", category: "Frontend & Infra", projects: ["mars-rover", "insightai", "sandbox-agent"], note: "Version control, CI workflows, and clean release history" },
+  { name: "React", category: "Frontend & Infra", projects: ["sandbox-agent", "insightai"], note: "Live agent timelines and RAG evaluation dashboards" },
+  { name: "Docker", category: "Frontend & Infra", projects: ["sandbox-agent", "insightai"], note: "Hardened ephemeral sandboxes and multi-container deployments" },
+  { name: "Podman", category: "Frontend & Infra", projects: ["sandbox-agent"], note: "Rootless container testing and isolation workflows" },
+  { name: "Git", category: "Frontend & Infra", projects: ["sandbox-agent", "insightai", "mars-rover"], note: "Version control and GitHub Actions CI workflows" },
 ];
