@@ -188,7 +188,11 @@ export function Hero({ focus, onChangeFocus, onCopy, onOpenResume }: HeroProps) 
                   <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-500/80" aria-hidden="true" />
                   <span className="ml-1.5 flex items-center gap-1.5 truncate font-mono text-[11px] text-slate-500 dark:text-zinc-400">
                     <Terminal className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span className="truncate">pranav.manifest.json</span>
+                    <span className="truncate font-medium">
+                      {consoleTab === "deployments" && "live_demos.service"}
+                      {consoleTab === "profile" && "academic_record.edu"}
+                      {consoleTab === "highlights" && "core_stack.env"}
+                    </span>
                   </span>
                 </div>
                 <span className="shrink-0 rounded bg-emerald-500/15 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
