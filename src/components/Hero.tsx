@@ -303,28 +303,114 @@ export function Hero({ focus, onChangeFocus, onCopy, onOpenResume }: HeroProps) 
                 )}
 
                 {consoleTab === "profile" && (
-                  <pre className="w-full max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-xl bg-slate-50 p-3 text-[11px] text-slate-700 dark:bg-zinc-950/70 dark:text-zinc-300">
-{`{
-  "student": "Pranav Gonuguntla",
-  "university": "SRM Institute of Science & Tech",
-  "degree": "BTech in Computer Science",
-  "gpa": "9.47 / 10.0",
-  "timeline": "Aug 2024 - Present",
-  "school_12th_cbse": "85.2%",
-  "school_10th_icse": "96.8%"
-}`}
-                  </pre>
+                  <div className="space-y-3">
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-slate-900 dark:text-zinc-100">
+                          SRM Institute of Science &amp; Tech
+                        </span>
+                        <span className="shrink-0 rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-400">
+                          GPA: 9.47 / 10
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[11px] text-slate-600 dark:text-zinc-400">
+                        B.Tech in Computer Science &amp; Engineering
+                      </p>
+                      <div className="mt-1.5 flex items-center justify-between font-mono text-[10px] text-slate-500 dark:text-zinc-400">
+                        <span>Aug 2024 – Present</span>
+                        <span className="font-medium text-cyan-700 dark:text-cyan-400">Current</span>
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-slate-900 dark:text-zinc-100">
+                          Maharishi Int. Residential School
+                        </span>
+                        <span className="shrink-0 rounded-full bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold text-cyan-700 dark:text-cyan-400">
+                          85.2%
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[11px] text-slate-600 dark:text-zinc-400">
+                        Central Board of Secondary Education (CBSE XII)
+                      </p>
+                      <div className="mt-1.5 font-mono text-[10px] text-slate-500 dark:text-zinc-400">
+                        June 2022 – May 2024
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-slate-900 dark:text-zinc-100">
+                          Vasishta School
+                        </span>
+                        <span className="shrink-0 rounded-full bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold text-cyan-700 dark:text-cyan-400">
+                          96.8%
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[11px] text-slate-600 dark:text-zinc-400">
+                        Indian Certificate of Secondary Education (ICSE X)
+                      </p>
+                      <div className="mt-1.5 font-mono text-[10px] text-slate-500 dark:text-zinc-400">
+                        June 2021 – May 2022 · High Distinction
+                      </div>
+                    </div>
+                  </div>
                 )}
 
                 {consoleTab === "highlights" && (
-                  <pre className="w-full max-w-full overflow-x-auto whitespace-pre-wrap break-words rounded-xl bg-slate-50 p-3 text-[11px] text-slate-700 dark:bg-zinc-950/70 dark:text-zinc-300">
-{`{
-  "languages": ["Python", "TypeScript", "C++", "Java", "SQL"],
-  "ai_vision": ["LangGraph", "PyTorch", "OpenCV", "pgvector"],
-  "backend": ["FastAPI", "PostgreSQL", "MS SQL Server", "Node.js"],
-  "infra": ["React", "Docker", "Podman", "GitHub Actions"]
-}`}
-                  </pre>
+                  <div className="space-y-3">
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
+                      <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                        <span>Languages</span>
+                        <span className="text-cyan-700 dark:text-cyan-400">Core</span>
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {["Python", "TypeScript", "C++", "Java", "SQL", "JavaScript"].map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-slate-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
+                      <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                        <span>AI &amp; Computer Vision</span>
+                        <span className="text-emerald-700 dark:text-emerald-400">Specialization</span>
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {["LangGraph", "PyTorch", "pgvector", "OpenCV", "DeepLabV3+", "RAG Evals"].map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-800 dark:text-emerald-300"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-zinc-800 dark:bg-zinc-950/70">
+                      <div className="flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-zinc-400">
+                        <span>Backend &amp; Infra</span>
+                        <span className="text-cyan-700 dark:text-cyan-400">Production</span>
+                      </div>
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        {["FastAPI", "Docker", "PostgreSQL", "React", "Podman", "GitHub Actions CI"].map((t) => (
+                          <span
+                            key={t}
+                            className="rounded-md border border-slate-200 bg-white px-2 py-0.5 font-mono text-[10px] font-medium text-slate-800 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 )}
               </div>
             </div>
