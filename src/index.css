@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Soria';
-  src: url('/fonts/soria-font.ttf') format('truetype');
-  font-weight: normal;
+  font-family: 'twkLausanne';
+  src: url('/fonts/TWK-Lausanne-400.otf') format('opentype');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
@@ -18,67 +18,99 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@layer base {
-  :root {
-    --font-soria: 'Soria', Georgia, serif;
-    --font-vercetti: 'Vercetti', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  }
+:root {
+  --background: #faf4f4;
+  --foreground: #171717;
+  --black: #181818;
+  --off-black: #282828;
+  --surface: #ffffff;
+  --surface-alt: #f4eeee;
+  --muted: #737373;
+  --border: rgba(0, 0, 0, 0.08);
+  --card-bg: #ffffff;
+  --font-display: 'twkLausanne', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
 
+.dark {
+  --background: #181818;
+  --foreground: #fafafa;
+  --black: #fafafa;
+  --off-black: #e5e5e5;
+  --surface: #262626;
+  --surface-alt: #202020;
+  --muted: #a3a3a3;
+  --border: rgba(255, 255, 255, 0.08);
+  --card-bg: #222222;
+}
+
+@layer base {
   html, body {
     margin: 0;
     padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow-x: hidden;
-    font-family: var(--font-vercetti);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
   }
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid #ffffff;
+    outline: 2px solid var(--black);
     outline-offset: 2px;
   }
 }
 
-.font-soria {
-  font-family: var(--font-soria);
+.font-lausanne {
+  font-family: var(--font-display);
 }
 
-.font-vercetti {
-  font-family: var(--font-vercetti);
+.font-inter {
+  font-family: var(--font-sans);
 }
 
-/* clevir grain textures */
-.clevir-sky {
-  background-color: #0690d4;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
-  background-blend-mode: soft-light;
-  background-size: 100px auto;
-  background-repeat: repeat;
+/* Kirschberg media and card shadows */
+.case-study-media-stroke {
+  isolation: isolate;
+  backface-visibility: hidden;
+  box-shadow: 0 0 0 1px var(--border);
 }
 
-.clevir-dark {
-  background-color: #0a0b0e;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 600'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23a)'/%3E%3C/svg%3E");
-  background-blend-mode: overlay;
-  background-size: 100px auto;
-  background-repeat: repeat;
+.case-study-btn-shadow {
+  transition: box-shadow 0.25s ease-out, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Custom scrollbar matching clevir */
-::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+.case-study-btn-shadow:hover {
+  transform: scale(1.03);
+  box-shadow: 0 35px 10px rgba(0,0,0,0.01), 0 22px 9px rgba(0,0,0,0.02), 0 12px 7px rgba(0,0,0,0.06), 0 6px 6px rgba(0,0,0,0.08), 0 1px 3px rgba(0,0,0,0.12);
 }
-::-webkit-scrollbar-track {
-  background: transparent;
+
+/* Floating arrow animation */
+@keyframes arrow-float {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(3px, -3px);
+  }
 }
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 4px;
+
+.animate-arrow-float {
+  animation: 0.8s ease-in-out infinite arrow-float;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.4);
+
+/* Custom hide scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
