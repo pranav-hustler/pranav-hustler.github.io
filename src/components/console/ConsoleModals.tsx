@@ -39,17 +39,17 @@ export const ConsoleModals: React.FC<ConsoleModalsProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
     >
       <div
-        className="relative w-full max-w-3xl max-h-[85vh] flex flex-col bg-[#14151a] border border-white/15 rounded-3xl overflow-hidden shadow-2xl text-neutral-100"
+        className="relative w-full max-w-3xl max-h-[90dvh] flex flex-col bg-[#14151a] border border-white/15 rounded-3xl overflow-hidden shadow-2xl text-neutral-100 overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-white/10 bg-[#0e1014]">
+        {/* Modal Header (Sticky) */}
+        <div className="flex items-center justify-between px-5 sm:px-6 py-4 sm:py-5 border-b border-white/10 bg-[#0e1014] shrink-0 sticky top-0 z-20">
           <div className="flex items-center gap-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#EC6426]" />
             <h3 className="font-mono text-sm sm:text-base font-bold uppercase tracking-wider text-white">

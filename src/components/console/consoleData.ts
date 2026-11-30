@@ -5,7 +5,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-p',
     letter: 'P',
-    sublabel: 'SELECTED WORK',
+    sublabel: 'WORK',
     destination: 'work',
     screenTitle: 'Selected Work & Systems',
     screenDescription: 'SandboxAgent (100% eval), InsightAI (Railway RAG), and Mars Rover Vision.',
@@ -23,7 +23,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-o1',
     letter: 'O',
-    sublabel: 'ABOUT PRANAV',
+    sublabel: 'ABOUT',
     destination: 'about',
     screenTitle: 'About Pranav Gonuguntla',
     screenDescription: 'CS at SRM IST (9.47 GPA). AI Systems, LLM agent workflows, and deep vision.',
@@ -41,7 +41,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-r',
     letter: 'R',
-    sublabel: 'EVALS & PROCESS',
+    sublabel: 'EVALS',
     destination: 'evals',
     screenTitle: 'Autonomous Evals & Benchmarks',
     screenDescription: '32-task HumanEval baseline: 71.9% pass@1 jumping to 100% pass@final in Docker.',
@@ -59,7 +59,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-t',
     letter: 'T',
-    sublabel: 'CORE STACK',
+    sublabel: 'STACK',
     destination: 'stack',
     screenTitle: 'Technical Stack Matrix',
     screenDescription: 'LangGraph, PyTorch, pgvector, Docker sandboxes, FastAPI, and TypeScript.',
@@ -77,7 +77,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-f',
     letter: 'F',
-    sublabel: 'LIVE DEMOS',
+    sublabel: 'DEMOS',
     destination: 'work',
     screenTitle: 'Live Production Deployments',
     screenDescription: 'Live SandboxAgent & InsightAI instances running in Railway production.',
@@ -97,7 +97,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-o2',
     letter: 'O',
-    sublabel: 'ACADEMIC',
+    sublabel: 'STUDY',
     destination: 'about',
     screenTitle: 'Academic Credentials',
     screenDescription: 'SRM IST 9.47 / 10.0 GPA, CBSE 12th 85.2%, and ICSE 10th 96.8% distinction.',
@@ -115,7 +115,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-l',
     letter: 'L',
-    sublabel: 'LANGGRAPH',
+    sublabel: 'AGENT',
     destination: 'work',
     screenTitle: 'SandboxAgent: 5-Node Loop',
     screenDescription: 'Autonomous coding agent: generate -> execute -> inspect -> fix loop in Docker.',
@@ -133,7 +133,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-i',
     letter: 'I',
-    sublabel: 'INSIGHTAI',
+    sublabel: 'RAG',
     destination: 'work',
     screenTitle: 'InsightAI: pgvector RAG',
     screenDescription: 'Hybrid vector retrieval, page-level citations, and prompt-injection defense.',
@@ -151,7 +151,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-o3',
     letter: 'O',
-    sublabel: 'SAY HELLO',
+    sublabel: 'HELLO',
     destination: 'contact',
     screenTitle: 'Get in Touch with Pranav',
     screenDescription: 'Open to SWE, AI/ML, and Full-Stack internships & entry-level roles.',
@@ -169,7 +169,7 @@ export const CONSOLE_KEYS: KeycapConfig[] = [
   {
     id: 'key-star',
     letter: '★',
-    sublabel: 'RÉSUMÉ',
+    sublabel: 'CV',
     destination: 'resume',
     screenTitle: 'Curriculum Vitae / Résumé',
     screenDescription: 'Interactive PDF viewer and instant download for Pranav Gonuguntla CV.',

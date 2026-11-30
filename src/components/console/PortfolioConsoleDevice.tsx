@@ -113,6 +113,34 @@ export const PortfolioConsoleDevice: React.FC<PortfolioConsoleDeviceProps> = ({
           Click any key or use top navigation to inspect systems
         </span>
       </div>
+
+      {/* Mobile-Optimized Quick Touch Dock (Below 640px) */}
+      <div className="sm:hidden mt-4 w-full">
+        <div className="flex items-center justify-between text-[11px] font-mono text-neutral-400 mb-2 px-1">
+          <span>Tap to trigger keys:</span>
+          <span className="text-[#EC6426] font-semibold">Touch Dock</span>
+        </div>
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none snap-x">
+          {CONSOLE_KEYS.map((k) => (
+            <button
+              key={k.id}
+              onClick={() => {
+                handleKeyHoverStart(k);
+                handleKeyClick(k);
+              }}
+              style={{
+                backgroundColor: k.bgHex,
+                color: k.inkHex,
+                borderColor: k.baseHex,
+              }}
+              className="snap-start shrink-0 px-3 py-2 rounded-xl border text-xs font-mono font-bold flex items-center gap-1.5 shadow-md active:scale-95 transition-transform cursor-pointer"
+            >
+              <span>{k.letter}</span>
+              <span className="text-[10px] uppercase opacity-90">{k.sublabel}</span>
+            </button>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

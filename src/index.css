@@ -114,6 +114,14 @@
   background: rgba(148, 163, 184, 0.5);
 }
 
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Mechanical Keycap Physics & Animations */
 .keycap-face {
   transform: translateY(-2px);

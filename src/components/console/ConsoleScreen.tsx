@@ -73,9 +73,10 @@ export const ConsoleScreen: React.FC<ConsoleScreenProps> = ({
       />
 
       {/* Top Metadata Row */}
-      <div className="relative z-10 flex items-center justify-between text-[9px] sm:text-[11px] font-mono tracking-wider">
+      <div className="relative z-10 flex items-center justify-between text-[8px] sm:text-[11px] font-mono tracking-wider">
         <span className="text-amber-500/90 font-semibold truncate">
-          PRANAV / CREATIVE INDEX · SRM 9.47 GPA
+          <span className="hidden md:inline">PRANAV / CREATIVE INDEX · </span>
+          <span className="md:hidden">PRANAV · </span>SRM 9.47 GPA
         </span>
         <div className="flex items-center gap-1.5 shrink-0 pl-2">
           <span
@@ -92,18 +93,18 @@ export const ConsoleScreen: React.FC<ConsoleScreenProps> = ({
       {/* Middle Typing Headline */}
       <div className="relative z-10 my-auto">
         <h2
-          className="text-xs sm:text-base lg:text-xl font-bold tracking-tight text-[#FDE3CF] flex items-center leading-tight truncate"
+          className="text-[clamp(11px,1.8vw,22px)] font-bold tracking-tight text-[#FDE3CF] flex items-center leading-tight truncate"
           style={{ textShadow: '0 0 10px rgba(253, 227, 207, 0.45)' }}
         >
           <span>{displayedTitle}</span>
-          <span className="inline-block w-1.5 sm:w-2 h-3.5 sm:h-5 ml-1 bg-amber-400 animate-pulse" />
+          <span className="inline-block w-1.5 sm:w-2 h-3 sm:h-5 ml-1 bg-amber-400 animate-pulse" />
         </h2>
       </div>
 
       {/* Bottom Supporting Description */}
-      <div className="relative z-10 flex items-center justify-between text-[8px] sm:text-[10px] text-neutral-400 tracking-wide font-mono truncate">
+      <div className="relative z-10 flex items-center justify-between text-[clamp(7px,1vw,11px)] text-neutral-400 tracking-wide font-mono truncate">
         <span className="truncate">{activeDescription}</span>
-        <span className="text-neutral-500 text-[8px] sm:text-[9px] hidden sm:inline shrink-0 pl-2">
+        <span className="text-neutral-500 text-[9px] hidden sm:inline shrink-0 pl-2">
           CLICK KEY TO OPEN
         </span>
       </div>

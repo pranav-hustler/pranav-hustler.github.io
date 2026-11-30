@@ -17,9 +17,10 @@ export const ConsoleIntro: React.FC = () => {
   return (
     <div className="w-full max-w-[850px] mx-auto text-center px-4 pt-4 sm:pt-8 pb-4">
       {/* Availability Status Pill */}
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 mb-5">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-        <span>Available for SWE, AI/ML & Full-Stack Roles · SRM IST 9.47 GPA</span>
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 mb-5 max-w-full">
+        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+        <span className="sm:hidden truncate">Available for Roles · SRM IST 9.47 GPA</span>
+        <span className="hidden sm:inline">Available for SWE, AI/ML & Full-Stack Roles · SRM IST 9.47 GPA</span>
       </div>
 
       {/* Main Headline with Editable Name */}
@@ -35,7 +36,7 @@ export const ConsoleIntro: React.FC = () => {
               if (e.key === 'Enter') setIsEditing(false);
             }}
             autoFocus
-            className="bg-transparent border-b-2 border-[#E4A5CA] text-[#E4A5CA] outline-none text-center max-w-[280px]"
+            className="bg-transparent border-b-2 border-[#E4A5CA] text-[#E4A5CA] outline-none text-center max-w-[180px] sm:max-w-[280px]"
           />
         ) : (
           <span

@@ -48,7 +48,7 @@ export const ConsoleFooter: React.FC<ConsoleFooterProps> = ({
           <span>SRM IST 9.47 GPA</span>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-6">
           <a
             href="https://github.com/pranav-hustler"
             target="_blank"
@@ -67,7 +67,7 @@ export const ConsoleFooter: React.FC<ConsoleFooterProps> = ({
           </a>
           <a
             href="mailto:pranavgonuguntla63@gmail.com"
-            className="hover:text-white transition-colors"
+            className="hover:text-white transition-colors truncate max-w-[220px] sm:max-w-none"
           >
             pranavgonuguntla63@gmail.com
           </a>

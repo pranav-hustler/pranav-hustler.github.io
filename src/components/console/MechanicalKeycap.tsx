@@ -20,9 +20,20 @@ export const MechanicalKeycap: React.FC<MechanicalKeycapProps> = ({
 }) => {
   const { coords, bgHex, baseHex, inkHex, letter, sublabel, size } = config;
 
+  const handleTouch = () => {
+    onHoverStart(config);
+    if (typeof navigator !== 'undefined' && 'vibrate' in navigator) {
+      try {
+        navigator.vibrate(15);
+      } catch {
+        // Ignore vibration errors if blocked
+      }
+    }
+  };
+
   return (
     <div
-      className="absolute cursor-pointer select-none group"
+      className="absolute cursor-pointer select-none group touch-manipulation before:absolute before:-inset-2 sm:before:inset-0"
       style={{
         left: `${coords.leftPercent}%`,
         top: `${coords.topPercent}%`,
@@ -35,6 +46,7 @@ export const MechanicalKeycap: React.FC<MechanicalKeycapProps> = ({
       onMouseLeave={onHoverEnd}
       onFocus={() => onHoverStart(config)}
       onBlur={onHoverEnd}
+      onTouchStart={handleTouch}
       onClick={() => onClick(config)}
       role="button"
       tabIndex={0}
@@ -90,9 +102,9 @@ export const MechanicalKeycap: React.FC<MechanicalKeycapProps> = ({
 
         {/* Key Typography */}
         {size === 'bar' ? (
-          <div className="relative z-10 w-full h-full flex items-center justify-between px-2 sm:px-3">
-            <span className="font-mono text-sm sm:text-base font-bold">{letter}</span>
-            <span className="font-mono text-[9px] sm:text-xs font-bold tracking-widest uppercase">
+          <div className="relative z-10 w-full h-full flex items-center justify-between px-1.5 sm:px-3">
+            <span className="font-sans text-sm sm:text-base font-extrabold">{letter}</span>
+            <span className="font-mono text-[8px] sm:text-xs font-bold tracking-widest uppercase">
               {sublabel}
             </span>
             <span className="text-xs sm:text-sm font-bold opacity-75">↗</span>
@@ -102,7 +114,7 @@ export const MechanicalKeycap: React.FC<MechanicalKeycapProps> = ({
             {/* Primary Character */}
             <div className="flex items-center justify-between">
               <span
-                className={`font-mono font-bold leading-none ${
+                className={`font-sans font-extrabold leading-none ${
                   size === 'large'
                     ? 'text-base sm:text-2xl lg:text-3xl'
                     : 'text-xs sm:text-lg lg:text-xl'
@@ -110,7 +122,7 @@ export const MechanicalKeycap: React.FC<MechanicalKeycapProps> = ({
               >
                 {letter}
               </span>
-              <span className="text-[7px] sm:text-[9px] font-mono opacity-60 font-semibold">
+              <span className="text-[7px] sm:text-[9px] font-mono opacity-50 font-semibold">
                 ●
               </span>
             </div>
