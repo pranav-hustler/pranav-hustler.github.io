@@ -1,5 +1,6 @@
 import React from 'react';
 import { ConsoleModalType } from './types';
+import { PROFILE } from '../../data/portfolioData';
 
 interface ConsoleFooterProps {
   onOpenModal: (type: ConsoleModalType) => void;
@@ -50,7 +51,7 @@ export const ConsoleFooter: React.FC<ConsoleFooterProps> = ({
 
         <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-6">
           <a
-            href="https://github.com/pranav-hustler"
+            href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors"
@@ -58,7 +59,7 @@ export const ConsoleFooter: React.FC<ConsoleFooterProps> = ({
             GitHub
           </a>
           <a
-            href="https://www.linkedin.com/in/pranav-gonuguntla-71081a291"
+            href={PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-white transition-colors"
@@ -66,10 +67,10 @@ export const ConsoleFooter: React.FC<ConsoleFooterProps> = ({
             LinkedIn
           </a>
           <a
-            href="mailto:pranavgonuguntla63@gmail.com"
+            href={`mailto:${PROFILE.email}`}
             className="hover:text-white transition-colors truncate max-w-[220px] sm:max-w-none"
           >
-            pranavgonuguntla63@gmail.com
+            {PROFILE.email}
           </a>
           <span>© {new Date().getFullYear()} Pranav Gonuguntla</span>
         </div>

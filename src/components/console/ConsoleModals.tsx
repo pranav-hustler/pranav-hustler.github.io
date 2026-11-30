@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ConsoleModalType } from './types';
-import { PROJECTS, EDUCATION } from '../../data/portfolioData';
+import { PROJECTS, EDUCATION, PROFILE } from '../../data/portfolioData';
 
 interface ConsoleModalsProps {
   activeModal: ConsoleModalType;
@@ -305,7 +305,7 @@ export const ConsoleModals: React.FC<ConsoleModalsProps> = ({
 
               <div className="flex items-center gap-3 pt-2">
                 <a
-                  href="https://github.com/pranav-hustler"
+                  href={PROFILE.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 py-3 px-4 rounded-xl border border-white/20 bg-white/5 text-center text-xs font-mono font-semibold text-white hover:bg-white/10 transition-colors"
@@ -313,7 +313,7 @@ export const ConsoleModals: React.FC<ConsoleModalsProps> = ({
                   GitHub ↗
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/pranav-gonuguntla-71081a291"
+                  href={PROFILE.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-1 py-3 px-4 rounded-xl border border-white/20 bg-white/5 text-center text-xs font-mono font-semibold text-white hover:bg-white/10 transition-colors"

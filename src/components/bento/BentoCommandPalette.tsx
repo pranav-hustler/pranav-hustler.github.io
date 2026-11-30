@@ -103,7 +103,26 @@ export const BentoCommandPalette: React.FC<CommandPaletteProps> = ({
       subtitle: PROFILE.email,
       action: () => {
         navigator.clipboard.writeText(PROFILE.email);
-        alert('Email copied to clipboard!');
+        onClose();
+      },
+    },
+    {
+      id: 'act-linkedin',
+      category: 'Connect',
+      title: 'Open LinkedIn Profile',
+      subtitle: 'linkedin.com/in/pranav-gonuguntla-239129311',
+      action: () => {
+        window.open(PROFILE.linkedinUrl, '_blank', 'noopener,noreferrer');
+        onClose();
+      },
+    },
+    {
+      id: 'act-github',
+      category: 'Connect',
+      title: 'Open GitHub Profile',
+      subtitle: 'github.com/pranav-hustler',
+      action: () => {
+        window.open(PROFILE.githubUrl, '_blank', 'noopener,noreferrer');
         onClose();
       },
     },
