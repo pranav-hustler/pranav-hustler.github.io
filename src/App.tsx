@@ -43,7 +43,7 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#111113] text-neutral-100 selection:bg-[#EC6426]/30 selection:text-[#FDE3CF] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-[#111113] text-neutral-100 selection:bg-[#EC6426]/30 selection:text-[#FDE3CF] overflow-x-clip">
       {/* 1. Header with 'pranav.' wordmark and orange dot */}
       <ConsoleNavbar
         onOpenModal={handleOpenModal}

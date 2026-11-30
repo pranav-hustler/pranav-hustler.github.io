@@ -103,32 +103,32 @@ export const MechanicalKeycap: React.FC<MechanicalKeycapProps> = ({
         {/* Key Typography */}
         {size === 'bar' ? (
           <div className="relative z-10 w-full h-full flex items-center justify-between px-1.5 sm:px-3">
-            <span className="font-sans text-sm sm:text-base font-extrabold">{letter}</span>
+            <span className="font-sans text-xs sm:text-base font-extrabold leading-none">{letter}</span>
             <span className="font-mono text-[8px] sm:text-xs font-bold tracking-widest uppercase">
               {sublabel}
             </span>
             <span className="text-xs sm:text-sm font-bold opacity-75">↗</span>
           </div>
         ) : (
-          <div className="relative z-10 w-full h-full flex flex-col justify-between">
+          <div className="relative z-10 w-full h-full flex flex-col justify-center sm:justify-between items-center sm:items-stretch">
             {/* Primary Character */}
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-center sm:justify-between w-full">
               <span
                 className={`font-sans font-extrabold leading-none ${
                   size === 'large'
-                    ? 'text-base sm:text-2xl lg:text-3xl'
-                    : 'text-xs sm:text-lg lg:text-xl'
+                    ? 'text-sm sm:text-2xl lg:text-3xl'
+                    : 'text-[11px] sm:text-lg lg:text-xl'
                 }`}
               >
                 {letter}
               </span>
-              <span className="text-[7px] sm:text-[9px] font-mono opacity-50 font-semibold">
+              <span className="hidden sm:inline text-[7px] sm:text-[9px] font-mono opacity-50 font-semibold">
                 ●
               </span>
             </div>
 
-            {/* Sublabel / Destination */}
-            <div className="text-[6px] sm:text-[8px] lg:text-[9px] font-mono font-bold tracking-tight uppercase leading-tight truncate">
+            {/* Sublabel / Destination (Visible on tablets and desktop) */}
+            <div className="hidden sm:block text-[6px] sm:text-[8px] lg:text-[9px] font-mono font-bold tracking-tight uppercase leading-tight truncate">
               {sublabel}
             </div>
           </div>

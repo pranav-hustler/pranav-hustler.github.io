@@ -49,7 +49,7 @@ export const ConsoleScreen: React.FC<ConsoleScreenProps> = ({
 
   return (
     <div
-      className="absolute flex flex-col justify-between p-3.5 sm:p-5 select-none overflow-hidden"
+      className="absolute flex flex-col justify-between p-2 sm:p-5 select-none overflow-hidden"
       style={{
         left: '21.8%',
         top: '17.9%',
@@ -101,10 +101,10 @@ export const ConsoleScreen: React.FC<ConsoleScreenProps> = ({
         </h2>
       </div>
 
-      {/* Bottom Supporting Description */}
-      <div className="relative z-10 flex items-center justify-between text-[clamp(7px,1vw,11px)] text-neutral-400 tracking-wide font-mono truncate">
+      {/* Bottom Supporting Description (Desktop / Tablets) */}
+      <div className="relative z-10 hidden sm:flex items-center justify-between text-[clamp(7px,1vw,11px)] text-neutral-400 tracking-wide font-mono truncate">
         <span className="truncate">{activeDescription}</span>
-        <span className="text-neutral-500 text-[9px] hidden sm:inline shrink-0 pl-2">
+        <span className="text-neutral-500 text-[9px] shrink-0 pl-2">
           CLICK KEY TO OPEN
         </span>
       </div>
