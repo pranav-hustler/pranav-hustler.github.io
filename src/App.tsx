@@ -51,7 +51,7 @@ export const App: React.FC = () => {
       />
 
       {/* 2. Main Page Content */}
-      <main className="flex-1 flex flex-col items-center">
+      <main className="flex-1 flex flex-col items-center pt-24 sm:pt-28">
         {/* Short Centered Introduction */}
         <ConsoleIntro />
 

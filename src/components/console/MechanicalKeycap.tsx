@@ -102,7 +102,7 @@ export const MechanicalKeycap: React.FC<MechanicalKeycapProps> = ({
 
         {/* Key Typography */}
         {size === 'bar' ? (
-          <div className="relative z-10 w-full h-full flex items-center justify-between px-1.5 sm:px-3">
+          <div className="relative z-10 w-full h-full flex items-center justify-between px-2 sm:px-3">
             <span className="font-sans text-xs sm:text-base font-extrabold leading-none">{letter}</span>
             <span className="font-mono text-[8px] sm:text-xs font-bold tracking-widest uppercase">
               {sublabel}
@@ -110,27 +110,22 @@ export const MechanicalKeycap: React.FC<MechanicalKeycapProps> = ({
             <span className="text-xs sm:text-sm font-bold opacity-75">↗</span>
           </div>
         ) : (
-          <div className="relative z-10 w-full h-full flex flex-col justify-center sm:justify-between items-center sm:items-stretch">
-            {/* Primary Character */}
-            <div className="flex items-center justify-center sm:justify-between w-full">
-              <span
-                className={`font-sans font-extrabold leading-none ${
-                  size === 'large'
-                    ? 'text-sm sm:text-2xl lg:text-3xl'
-                    : 'text-[11px] sm:text-lg lg:text-xl'
-                }`}
-              >
-                {letter}
-              </span>
-              <span className="hidden sm:inline text-[7px] sm:text-[9px] font-mono opacity-50 font-semibold">
-                ●
-              </span>
-            </div>
+          <div className="relative z-10 w-full h-full flex flex-col items-center justify-center">
+            {/* Primary Character: centered, bold, crisp on all viewports */}
+            <span
+              className={`font-sans font-extrabold leading-none text-center select-none ${
+                size === 'large'
+                  ? 'text-sm sm:text-2xl lg:text-3xl'
+                  : 'text-xs sm:text-lg lg:text-xl'
+              }`}
+            >
+              {letter}
+            </span>
 
-            {/* Sublabel / Destination (Visible on tablets and desktop) */}
-            <div className="hidden sm:block text-[6px] sm:text-[8px] lg:text-[9px] font-mono font-bold tracking-tight uppercase leading-tight truncate">
+            {/* Sublabel / Destination: anchored cleanly at bottom on desktop only */}
+            <span className="hidden md:block absolute inset-x-0.5 bottom-1 text-[7px] lg:text-[8px] font-mono font-bold tracking-wider uppercase leading-none opacity-75 text-center truncate">
               {sublabel}
-            </div>
+            </span>
           </div>
         )}
       </div>
