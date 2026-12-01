@@ -146,7 +146,7 @@ export const PROJECTS: ProjectItem[] = [
     benchmarkLabel: "Inspect 32-task eval results",
     stack: ["Python", "FastAPI", "LangGraph", "Docker", "React", "TypeScript", "pytest"],
     githubUrl: "https://github.com/pranav-hustler/sandbox-agent",
-    liveUrl: "https://frontend-production-86e2d78b.up.railway.app",
+    liveUrl: "https://backend-production-c5052f51.up.railway.app",
     liveLabel: "SandboxAgent live demo",
   },
   {

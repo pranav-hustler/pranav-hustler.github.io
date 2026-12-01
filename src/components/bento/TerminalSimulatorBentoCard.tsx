@@ -92,7 +92,7 @@ export const TerminalSimulatorBentoCard: React.FC = () => {
       setLogs((prev) => [
         ...prev,
         { text: 'Checking live production infrastructure...', type: 'info' },
-        { text: '● SandboxAgent UI: https://frontend-production-86e2d78b.up.railway.app [200 OK]', type: 'success' },
+        { text: '● SandboxAgent UI: https://backend-production-c5052f51.up.railway.app [200 OK]', type: 'success' },
         { text: '● InsightAI RAG:    https://frontend-production-f157fdfc.up.railway.app [200 OK]', type: 'success' },
         { text: '● GitHub CI:        All 53 automated tests passing in main', type: 'success' },
       ]);

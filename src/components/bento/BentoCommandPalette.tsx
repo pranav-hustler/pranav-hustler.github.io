@@ -32,7 +32,7 @@ export const BentoCommandPalette: React.FC<CommandPaletteProps> = ({
       title: 'SandboxAgent — Autonomous LangGraph Coding Agent',
       subtitle: 'Open Live Demo on Railway (100% Eval)',
       action: () => {
-        window.open('https://frontend-production-86e2d78b.up.railway.app', '_blank');
+        window.open('https://backend-production-c5052f51.up.railway.app', '_blank');
         onClose();
       },
     },

@@ -245,7 +245,7 @@ export function Hero({ focus, onChangeFocus, onCopy, onOpenResume }: HeroProps) 
                         LangGraph 5-node coding agent + SSE timeline
                       </p>
                       <a
-                        href="https://frontend-production-86e2d78b.up.railway.app"
+                        href="https://backend-production-c5052f51.up.railway.app"
                         target="_blank"
                         rel="noreferrer"
                         aria-label="Open SandboxAgent live demo on Railway in a new tab"
